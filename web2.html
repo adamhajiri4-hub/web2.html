@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA WEAR - Premium T-Shirts & NOVA WEAR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+        
+        .category-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .category-hover:hover {
+            transform: scale(1.05);
+        }
+        
+        .cart-count {
+            animation: bounce 0.5s ease-in-out;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-pink-600">NOVA WEAR</h1>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-pink-600 font-medium">Home</a>
+                    <a href="#tshirts" class="text-gray-700 hover:text-pink-600 font-medium">T-Shirts</a>
+                    <a href="#momwear" class="text-gray-700 hover:text-pink-600 font-medium">Mom Wear</a>
+                    <a href="#about" class="text-gray-700 hover:text-pink-600 font-medium">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-pink-600 font-medium">Contact</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleCart()" class="relative p-2 text-gray-700 hover:text-pink-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5 6m0 0h9m-9 0V19a2 2 0 002 2h7a2 2 0 002-2v-4"></path>
+                        </svg>
+                        <span id="cartCount" class="absolute -top-1 -right-1 bg-pink-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-5xl font-bold text-gray-800 mb-6">Stylish Comfort for Every Mom</h2>
+                <p class="text-xl text-gray-700 mb-8 max-w-2xl mx-auto">Discover our premium collection of comfortable t-shirts and trendy mom wear designed for the modern woman</p>
+                <button onclick="scrollToSection('tshirts')" class="bg-pink-600 text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-pink-700 transition-colors">
+                    Shop Now
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Shop by Category</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="category-hover bg-gradient-to-r from-blue-100 to-blue-200 rounded-2xl p-8 text-center cursor-pointer" onclick="scrollToSection('tshirts')"><img src="WhatsApp Image 2025-09-18 à 16.29.28_b7365b4f.jpg" alt="image" width="600px" height="400px" allowfullscreen> </iframe>
+                        <!-- <span class="text-6xl">👗</span> -->
+                    <!-- <div class="text-6xl mb-4">👕</div> -->
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Premium T-Shirts</h3>
+                    <p class="text-gray-600">Soft, comfortable, and stylish tees for everyday wear</p>
+                </div>
+                <div class="category-hover bg-gradient-to-r from-pink-100 to-pink-200 rounded-2xl p-8 text-center cursor-pointer" onclick="scrollToSection('momwear')"><img src="WhatsApp Image 2025-09-18 à 16.29.28_b7365b4f.jpg" alt="image" width="600px" height="400px" allowfullscreen> </iframe>
+                        <!-- <span class="text-6xl">👗</span> -->
+                    <!-- <div class="text-6xl mb-4">👗</div> -->
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Mom Wear Collection</h3>
+                    <p class="text-gray-600">Fashionable and functional clothing for busy moms</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- T-Shirts Section -->
+    <section id="tshirts" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Premium T-Shirts</h2>
+            <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="h-64 bg-gradient-to-br from-pink-200 to-pink-300 flex items-center justify-center"><img src="WhatsApp Image 2025-09-18 à 16.29.28_b7365b4f.jpg" alt="image" width="600px" height="400px" allowfullscreen> </iframe>
+                        <!-- <span class="text-6xl">👗</span> -->
+                        <!-- <span class="text-6xl">👕</span> -->
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Classic Cotton Tee</h3>
+                        <p class="text-gray-600 text-sm mb-4">Soft 100% cotton in rose pink</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-pink-600">149dh</span>
+                            <button onclick="addToCart('Classic Cotton Tee', 149)" class="bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700 transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="h-64 bg-gradient-to-br from-blue-200 to-blue-300 flex items-center justify-center"><img src="WhatsApp Image 2025-09-18 à 16.29.28_b7365b4f.jpg" alt="image" width="600px" height="400px" allowfullscreen> </iframe>
+                        <!-- <span class="text-6xl">👗</span> -->
+                        <!-- <span class="text-6xl">👕</span> -->
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Relaxed Fit Tee</h3>
+                        <p class="text-gray-600 text-sm mb-4">Comfortable fit in ocean blue</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-pink-600">149dh</span>
+                            <button onclick="addToCart('Relaxed Fit Tee', 149)" class="bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700 transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="h-64 bg-gradient-to-br from-purple-200 to-purple-300 flex items-center justify-center"><img src="WhatsApp Image 2025-09-18 à 16.29.28_b7365b4f.jpg" alt="image" width="600px" height="400px" allowfullscreen> </iframe>
+                        <!-- <span class="text-6xl">👗</span> -->
+                        <!-- <span class="text-6xl">👕</span> -->
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">V-Neck Essential</h3>
+                        <p class="text-gray-600 text-sm mb-4">Flattering v-neck in lavender</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-pink-600">149dh</span>
+                            <button onclick="addToCart('V-Neck Essential', 149)" class="bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700 transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="h-64 bg-gradient-to-br from-green-200 to-green-300 flex items-center justify-center"><img src="WhatsApp Image 2025-09-18 à 16.29.28_b7365b4f.jpg" alt="image" width="600px" height="400px" allowfullscreen> </iframe>
+                        <!-- <span class="text-6xl">👗</span> -->
+                        <!-- <span class="text-6xl">👕</span>  -->
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Organic Bamboo Tee</h3>
+                        <p class="text-gray-600 text-sm mb-4">Eco-friendly in sage green</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-pink-600">149dh</span>
+                            <button onclick="addToCart('Organic Bamboo Tee', 149)" class="bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700 transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mom Wear Section -->
+    <section id="momwear" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Hoodie</h2>
+            <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="h-64 bg-gradient-to-br from-rose-200 to-rose-300 flex items-center justify-center"><img src="WhatsApp Image 2025-09-18 à 16.29.28_b7365b4f.jpg" alt="image" width="600px" height="400px" allowfullscreen> </iframe>
+                        <!-- <span class="text-6xl">👗</span> -->
+                    </div>
+                    <!-- <img src="WhatsApp Image 2025-09-18 à 16.29.28_b7365b4f.jpg" alt="image" width="400px" -->
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Nursing Friendly Top</h3>
+                        <p class="text-gray-600 text-sm mb-4">Stylish and functional design</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-pink-600">219dh</span>
+                            <button onclick="addToCart('Nursing Friendly Top', 219)" class="bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700 transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="h-64 bg-gradient-to-br from-yellow-200 to-yellow-300 flex items-center justify-center"><img src="WhatsApp Image 2025-09-18 à 16.29.28_b7365b4f.jpg" alt="image" width="600px" height="400px" allowfullscreen> </iframe>
+                        <!-- <span class="text-6xl">👗</span> -->
+                        <!-- <span class="text-6xl">👖</span> -->
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Comfort Leggings</h3>
+                        <p class="text-gray-600 text-sm mb-4">High-waisted with tummy control</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-pink-600">219dh</span>
+                            <button onclick="addToCart('Comfort Leggings', 219)" class="bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700 transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="h-64 bg-gradient-to-br from-indigo-200 to-indigo-300 flex items-center justify-center"><img src="WhatsApp Image 2025-09-18 à 16.29.28_b7365b4f.jpg" alt="image" width="400px" height="200px" allowfullscreen> </iframe>
+                        <!-- <span class="text-6xl">👗</span> -->
+                        <!-- <span class="text-6xl">🧥</span> -->
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Cozy Cardigan</h3>
+                        <p class="text-gray-600 text-sm mb-4">Perfect layering piece</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-pink-600">219dh</span>
+                            <button onclick="addToCart('Cozy Cardigan', 219)" class="bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700 transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="h-64 bg-gradient-to-br from-teal-200 to-teal-300 flex items-center justify-center"><img src="WhatsApp Image 2025-09-18 à 16.29.28_b7365b4f.jpg" alt="image" width="400px" height="200px" allowfullscreen> </iframe>
+                        <!-- <span class="text-6xl">👗</span> -->
+                        <!-- <span class="text-6xl">👚</span> -->
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Wrap Blouse</h3>
+                        <p class="text-gray-600 text-sm mb-4">Elegant and versatile</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-pink-600">219dh</span>
+                            <button onclick="addToCart('Wrap Blouse', 219)" class="bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700 transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">About MomStyle</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    We understand that being a mom means juggling countless responsibilities while still wanting to look and feel great. 
+                    That's why we've created a collection of comfortable, stylish, and functional clothing designed specifically for the modern mom.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="text-4xl mb-4">✨</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Premium Quality</h3>
+                    <p class="text-gray-600">Only the finest materials that feel amazing and last longer</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-4">💝</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Mom-Designed</h3>
+                    <p class="text-gray-600">Created by moms, for moms, with real-life needs in mind</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-4">🌱</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Sustainable</h3>
+                    <p class="text-gray-600">Eco-friendly materials and ethical manufacturing practices</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Get in Touch</h2>
+                <p class="text-lg text-gray-600">Have questions? We'd love to hear from you!</p>
+            </div>
+            <div class="max-w-2xl mx-auto">
+                <form onsubmit="submitContact(event)" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                        <input type="text" id="name" name="name" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label for="Numbre" class="block text-sm font-medium text-gray-700 mb-2">Numbre</label>
+                        <input type="number" id="number" name="number" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                        <textarea id="message" name="message" rows="4" required 
+                                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent"></textarea>
+                    </div>
+                    <button type="submit" 
+                            class="w-full bg-pink-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-pink-700 transition-colors">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">MomStyle</h3>
+                    <p class="text-gray-400">Stylish comfort for every mom</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-white">Home</a></li>
+                        <li><a href="#tshirts" class="hover:text-white">T-Shirts</a></li>
+                        <li><a href="#momwear" class="hover:text-white">Mom Wear</a></li>
+                        <li><a href="#about" class="hover:text-white">About</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Customer Care</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Size Guide</a></li>
+                        <li><a href="#" class="hover:text-white">Returns</a></li>
+                        <li><a href="#" class="hover:text-white">Shipping</a></li>
+                        <li><a href="#" class="hover:text-white">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Connect</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Instagram</a></li>
+                        <li><a href="#" class="hover:text-white">Facebook</a></li>
+                        <li><a href="#" class="hover:text-white">Pinterest</a></li>
+                        <li><a href="#contact" class="hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 MomStyle. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-full p-4">
+            <div class="bg-white rounded-xl max-w-md w-full p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold">Shopping Cart</h3>
+                    <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="cartItems" class="space-y-3 mb-4">
+                    <p class="text-gray-500 text-center py-8">Your cart is empty</p>
+                </div>
+                <div id="cartTotal" class="border-t pt-4 hidden">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="font-semibold">Total: </span>
+                        <span id="totalAmount" class="font-bold text-xl text-pink-600">$0.00</span>
+                    </div>
+                    <button class="w-full bg-pink-600 text-white py-3 rounded-lg font-semibold hover:bg-pink-700 transition-colors">
+                        Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        let cartCount = 0;
+
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            cartCount++;
+            updateCartDisplay();
+            
+            // Add bounce animation to cart icon
+            const cartCountElement = document.getElementById('cartCount');
+            cartCountElement.classList.add('cart-count');
+            setTimeout(() => cartCountElement.classList.remove('cart-count'), 500);
+        }
+
+        function updateCartDisplay() {
+            document.getElementById('cartCount').textContent = cartCount;
+            
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500 text-center py-8">Your cart is empty</p>';
+                cartTotal.classList.add('hidden');
+            } else {
+                let total = 0;
+                cartItems.innerHTML = cart.map((item, index) => {
+                    total += item.price;
+                    return `
+                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                            <div>
+                                <h4 class="font-medium">${item.name}</h4>
+                                <p class="text-pink-600 font-semibold">$${item.price.toFixed(2)}</p>
+                            </div>
+                            <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+                
+                document.getElementById('totalAmount').textContent = `$${total.toFixed(2)}`;
+                cartTotal.classList.remove('hidden');
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            cartCount--;
+            updateCartDisplay();
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.toggle('hidden');
+        }
+
+        function submitContact(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // Create success message
+            const successDiv = document.createElement('div');
+            successDiv.className = 'bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg mb-4';
+            successDiv.innerHTML = `
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                    </svg>
+                    Thank you ${name}! Your message has been sent successfully.
+                </div>
+            `;
+            
+            // Insert success message before the form
+            const form = event.target;
+            form.parentNode.insertBefore(successDiv, form);
+            
+            // Reset form
+            form.reset();
+            
+            // Remove success message after 5 seconds
+            setTimeout(() => {
+                successDiv.remove();
+            }, 5000);
+        }
+
+        // Close cart when clicking outside
+        document.getElementById('cartModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                toggleCart();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9900e7ab503fa0b7',t:'MTc2MDcxNTczNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
